@@ -1,0 +1,6 @@
+{
+  "2fde7120b86acd5ad2aa41b35aea978f": "{\"nitrogen\": 0, \"phosphorus\": 0.5, \"potassium\": 0.8, \"ph\": 6.8, \"type\": \"laterite\"}",
+  "9d98398449b00d052ea8cf0e36b587fb": "{\"resistance_level\": \"Moderate\"}",
+  "5b88c0ab86bd64302c1357a6f5e675d9": "{ \n  \"genes\": [\"Pi-ta\", \"Piz-t\"], \n  \"origin\": \"Thanjavur, Tamil Nadu\", \n  \"traits\": [\"Drought resistant\", \"Short grain\", \"High yield\"] \n}",
+  "a0598cdc5fd7eed2d554432376285291": "{\"management_tips\": [\"Apply fungicides with Tricyclazole at first sight of infection\", \"Maintain good field hygiene through regular removal of infected plants and debris\", \"Monitor soil moisture levels to prevent waterlogged conditions\"]}"
+}

@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="{{ current_lang }}">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>{{ t.title }} | Artistic AI Agronomist</title>
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Fonts: Playfair Display (Elegant Serif) & Inter (Clean Sans) -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap"
+    rel="stylesheet">
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- Feather Icons -->
+  <script src="https://unpkg.com/feather-icons"></script>
+
+  <style>
+    :root {
+      --glass-border: rgba(255, 255, 255, 0.2);
+      --glass-bg: rgba(255, 255, 255, 0.05);
+      --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      /* Artistic Gradient Background simulating Sunrise over a field */
+      background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+      background-image: url('https://images.unsplash.com/photo-1533038590840-1cde6e668a91?q=80&w=2574&auto=format&fit=crop');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      color: #fff;
+      min-height: 100vh;
+    }
+
+    /* Dark overlay to ensure text readability over the image */
+    .bg-overlay {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.7));
+      z-index: -1;
+    }
+
+    /* Typography Overrides */
+    h1,
+    h2,
+    h3,
+    .font-serif {
+      font-family: 'Playfair Display', serif;
+    }
+
+    /* Ultra-Premium Glassmorphism */
+    .glass-art {
+      background: rgba(18, 18, 18, 0.65);
+      /* Darker glass for contrast */
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
+      border-radius: 24px;
+    }
+
+    .glass-input {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: white;
+      transition: all 0.3s ease;
+    }
+
+    .glass-input:focus {
+      background: rgba(255, 255, 255, 0.15);
+      border-color: rgba(255, 255, 255, 0.5);
+      outline: none;
+      box-shadow: 0 0 15px rgba(255, 255, 255, 0.1);
+    }
+
+    .glass-input::placeholder {
+      color: rgba(255, 255, 255, 0.5);
+    }
+
+    /* Button Gradient */
+    .btn-gold {
+      background: linear-gradient(45deg, #FFD700, #FDB931);
+      color: #3e2723;
+      border: none;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 10px 20px rgba(253, 185, 49, 0.3);
+    }
+
+    /* Animations */
+    .fade-in {
+      animation: fadeIn 1s ease-out forwards;
+    }
+
+    .slide-up {
+      opacity: 0;
+      animation: slideUp 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+    }
+
+    .delay-100 {
+      animation-delay: 0.1s;
+    }
+
+    .delay-200 {
+      animation-delay: 0.2s;
+    }
+
+    .delay-300 {
+      animation-delay: 0.3s;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .lang-link {
+      position: relative;
+    }
+
+    .lang-link::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: #FFD700;
+      transition: width 0.3s;
+    }
+
+    .lang-link:hover::after,
+    .lang-link.active::after {
+      width: 100%;
+    }
+
+    .lang-link.active {
+      color: #FFD700;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 4px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(255, 255, 255, 0.4);
+    }
+  </style>
+</head>
+
+<body class="antialiased selection:bg-yellow-500 selection:text-black">
+
+  <div class="bg-overlay"></div>
+
+  <!-- Loading Overlay -->
+  <div id="loadingOverlay"
+    class="fixed inset-0 z-50 hidden flex-col items-center justify-center bg-black/80 backdrop-blur-md transition-opacity duration-300">
+    <div class="relative">
+      <div class="absolute inset-0 rounded-full blur-xl bg-yellow-400/30 animate-pulse"></div>
+      <div class="relative bg-white/10 p-4 rounded-full border border-white/20">
+        <i data-feather="loader" class="w-10 h-10 text-yellow-400 animate-spin"></i>
+      </div>
+    </div>
+    <p class="mt-6 text-yellow-100/80 font-serif tracking-widest text-sm uppercase animate-pulse">{{ t.analyzing }}</p>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="fixed top-0 w-full z-40 border-b border-white/10 bg-black/20 backdrop-blur-lg">
+    <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+      <div class="flex items-center gap-4">
+        <div
+          class="w-10 h-10 rounded-full bg-gradient-to-tr from-green-400 to-yellow-400 flex items-center justify-center shadow-lg shadow-green-900/50">
+          <i data-feather="wind" class="text-green-900 w-5 h-5"></i>
+        </div>
+        <div>
+          <h1 class="text-2xl font-serif font-bold text-white tracking-wide">Rice Blast <span
+              class="text-yellow-400 font-light">Shield</span></h1>
+        </div>
+      </div>
+
+      <!-- Languages -->
+      <div class="flex items-center gap-6 text-sm font-medium text-white/70">
+        <a href="/set_lang/en" class="lang-link {% if current_lang=='en' %}active{% endif %}">EN</a>
+        <a href="/set_lang/hi" class="lang-link {% if current_lang=='hi' %}active{% endif %}">HI</a>
+        <a href="/set_lang/mr" class="lang-link {% if current_lang=='mr' %}active{% endif %}">MR</a>
+        <a href="/set_lang/bn" class="lang-link {% if current_lang=='bn' %}active{% endif %}">BN</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Layout -->
+  <main class="pt-32 pb-20 px-6 max-w-7xl mx-auto min-h-screen grid lg:grid-cols-12 gap-10">
+
+    <!-- Left Panel: Input & Welcome -->
+    <div class="lg:col-span-4 flex flex-col gap-6 slide-up">
+      <div class="glass-art p-8 relative overflow-hidden group">
+        <!-- Abstract decoration -->
+        <div
+          class="absolute -top-10 -right-10 w-40 h-40 bg-green-500/20 rounded-full blur-3xl group-hover:bg-green-500/30 transition duration-700">
+        </div>
+
+        <h2 class="text-3xl font-serif mb-2 text-white">{{ t.field_params }}</h2>
+        <p class="text-white/50 text-sm mb-8 font-light">{{ t.subtitle }}</p>
+
+        <form id="predictForm" method="POST" class="space-y-6 relative z-10">
+
+          <!-- Location Input with Geo-Locate -->
+          <div class="mb-6 relative group">
+            <label class="block text-xs uppercase tracking-widest text-green-200 mb-2 pl-1">{{ t.location }}</label>
+            <div class="relative">
+              <input type="text" name="village" id="villageInput" required list="locationList"
+                class="w-full bg-white/10 border border-white/20 rounded-xl px-4 py-3 text-white placeholder-white/30 focus:outline-none focus:border-green-400 focus:bg-white/20 transition-all font-serif text-lg z-10 relative"
+                placeholder="Search *any* village in India..." value="{{ result.village if result else '' }}">
+
+              <!-- Locator Button -->
+              <button type="button" onclick="geoLocate()"
+                class="absolute right-3 top-3 p-1 text-white/50 hover:text-green-400 transition-colors z-20"
+                title="Use Current Location">
+                <i data-feather="map-pin" class="w-5 h-5"></i>
+              </button>
+            </div>
+            <datalist id="locationList">
+              {% for loc in locations %}
+              <option value="{{ loc }}">
+                {% endfor %}
+            </datalist>
+          </div>
+
+          <!-- Variety Input with Datalist -->
+          <div class="mb-8 group">
+            <label class="block text-xs uppercase tracking-widest text-green-200 mb-2 pl-1">{{ t.variety }}</label>
+            <input type="text" name="variety" required list="varietyList"
+              class="w-full bg-white/10 border border-white/20 rounded-xl px-4 py-3 text-white placeholder-white/30 focus:outline-none focus:border-green-400 focus:bg-white/20 transition-all font-serif text-lg"
+              placeholder="e.g. Indrayani" value="{{ result.variety if result else '' }}">
+            <datalist id="varietyList">
+              {% for v in varieties %}
+              <option value="{{ v }}">
+                {% endfor %}
+            </datalist>
+          </div>
+
+          <button type="submit"
+            class="w-full btn-gold py-4 rounded-xl font-bold font-serif text-lg shadow-lg flex items-center justify-center gap-3 mt-4">
+            <span>{{ t.analyze_btn }}</span>
+            <i data-feather="arrow-right" class="w-5 h-5"></i>
+          </button>
+        </form>
+
+        {% if result and result.error %}
+        <div class="mt-6 p-4 bg-red-500/10 border border-red-500/30 rounded-xl flex items-start gap-3">
+          <i data-feather="alert-octagon" class="text-red-400 w-5 h-5 mt-0.5"></i>
+          <p class="text-red-200 text-sm">{{ result.error }}</p>
+        </div>
+        {% endif %}
+      </div>
+
+      <!-- Quick Tips Card (Optional, purely aesthetic filler) -->
+      <div class="glass-art p-6 flex items-center gap-4 opacity-80 hover:opacity-100 transition">
+        <div class="p-3 bg-white/5 rounded-full"><i data-feather="shield" class="text-green-400"></i></div>
+        <div>
+          <h4 class="font-serif text-lg">Pro Tip</h4>
+          <p class="text-xs text-white/60">Early detection can save up to 40% of yield loss.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Panel: Results Dashboard -->
+    <div class="lg:col-span-8 flex flex-col gap-6">
+
+      {% if result and not result.error %}
+
+      <!-- Top Row: Risk Identity -->
+      <div class="glass-art p-8 relative overflow-hidden slide-up delay-100">
+        <!-- Dynamic Gradient based on risk -->
+        <div class="absolute inset-0 opacity-20 
+          {% if result.risk.level == 'High' %}bg-gradient-to-r from-red-600 to-transparent
+          {% elif result.risk.level == 'Medium' %}bg-gradient-to-r from-orange-500 to-transparent
+          {% else %}bg-gradient-to-r from-green-600 to-transparent{% endif %}"></div>
+
+        <div class="relative z-10 flex flex-col md:flex-row justify-between items-start md:items-end gap-6">
+          <div>
+            <div class="flex items-center gap-2 mb-2">
+              <span
+                class="px-2 py-0.5 rounded border border-white/20 text-[10px] uppercase tracking-wider text-white/70 bg-black/20">{{
+                result.generated_at }}</span>
+            </div>
+            <h2 class="text-4xl md:text-5xl font-serif text-white mb-2">{{ result.risk.level }} Risk</h2>
+            <p class="text-white/60 text-lg flex items-center gap-2">
+              Score: <strong class="text-white">{{ result.risk.score }}/10</strong>
+              <span class="w-1 h-1 bg-white/40 rounded-full"></span>
+              {{ result.variety }}
+            </p>
+          </div>
+
+          <!-- Circular Indicators -->
+          <div class="flex gap-4">
+            {% for k,v in result.risk.risk_contrib.items() %}
+            <div class="text-center">
+              <div
+                class="relative w-14 h-14 flex items-center justify-center rounded-full border-2 
+                   {% if v > 60 %}border-red-400/80{% elif v > 30 %}border-yellow-400/80{% else %}border-green-400/80{% endif %} bg-white/5 backdrop-blur-sm">
+                <span class="text-xs font-bold">{{ v }}%</span>
+              </div>
+              <span class="text-[10px] uppercase tracking-wider mt-2 block text-white/50">{{ k[:4] }}</span>
+            </div>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+
+      <!-- Middle: Data Grid -->
+      <div class="grid md:grid-cols-2 gap-6 slide-up delay-200">
+
+        <!-- Weather Widget -->
+        <div class="glass-art p-6 flex flex-col justify-between h-64">
+          <div class="flex justify-between items-start">
+            <div>
+              <h3 class="text-xl font-serif mb-1">
+                {{ t.weather }}
+                {% if result.weather.source == 'Hardcoded' %}<span class="text-red-400 text-sm font-bold ml-1"
+                  title="Data Simulated / Hardcoded">*H</span>{% endif %}
+              </h3>
+              <p class="text-sm text-yellow-400/80">{{ result.weather.desc }}</p>
+            </div>
+            <i data-feather="cloud" class="text-white/20 w-8 h-8"></i>
+          </div>
+
+          <div class="flex items-end gap-2 my-4">
+            <span class="text-6xl font-serif">{{ result.weather.temp }}°</span>
+            <span class="mb-2 text-white/40">{{ t.temp }}</span>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2 border-t border-white/10 pt-4">
+            <div class="text-center">
+              <span class="block text-sm font-bold">{{ result.weather.humidity }}%</span>
+              <span class="text-[10px] text-white/40 uppercase">{{ t.humidity }}</span>
+            </div>
+            <div class="text-center border-l border-white/10">
+              <span class="block text-sm font-bold">{{ result.weather.wind }}</span>
+              <span class="text-[10px] text-white/40 uppercase">{{ t.wind }}</span>
+            </div>
+            <div class="text-center border-l border-white/10">
+              <span class="block text-sm font-bold">{{ result.weather.rain }}mm</span>
+              <span class="text-[10px] text-white/40 uppercase">{{ t.rain }}</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Soil & Agronomy Report (Detailed) -->
+        <div class="glass-art p-6 flex flex-col h-auto min-h-[16rem]">
+          <h3 class="text-xl font-serif mb-4 flex items-center gap-2">
+            <i data-feather="layers" class="w-5 h-5 text-amber-400"></i>
+            {{ t.report_title }}
+            {% if result.soil.source == 'Hardcoded' %}<span class="text-red-400 text-sm font-bold ml-1"
+              title="Data Simulated / Hardcoded">*H</span>{% endif %}
+          </h3>
+
+          <div class="space-y-4 flex-grow">
+
+            <!-- Top Row: Type & pH -->
+            <div class="flex justify-between items-center pb-3 border-b border-white/10">
+              <div>
+                <span class="text-xs text-white/50 uppercase">{{ t.soil_type }}</span>
+                <div class="text-lg font-medium text-amber-100">{{ result.soil.type }}</div>
+              </div>
+              <div class="text-right">
+                <span class="text-xs text-white/50 uppercase">{{ t.ph_level }}</span>
+                <div
+                  class="text-lg font-bold {% if result.soil.ph < 5.5 or result.soil.ph > 7.5 %}text-red-300{% else %}text-green-300{% endif %}">
+                  {{ result.soil.ph }}
+                </div>
+              </div>
+            </div>
+
+            <!-- Nutrient Bars (N-P-K) -->
+            <div class="space-y-3">
+              <!-- Nitrogen -->
+              <div>
+                <div class="flex justify-between text-xs mb-1">
+                  <span class="text-white/70">Nitrogen (N)</span>
+                  <span class="font-mono text-white/90">{{ result.soil.nitrogen }}%</span>
+                </div>
+                <div class="w-full bg-white/10 rounded-full h-1.5 overflow-hidden">
+                  <div
+                    class="h-full rounded-full {% if result.soil.nitrogen > 0.09 %}bg-red-400{% else %}bg-green-400{% endif %}"
+                    style="width: {{ result.soil.nitrogen * 800 }}%"></div>
+                </div>
+              </div>
+
+              <!-- Phosphorus -->
+              <div>
+                <div class="flex justify-between text-xs mb-1">
+                  <span class="text-white/70">Phosphorus (P)</span>
+                  <span class="font-mono text-white/90">{{ result.soil.phosphorus }}%</span>
+                </div>
+                <div class="w-full bg-white/10 rounded-full h-1.5 overflow-hidden">
+                  <div class="h-full rounded-full bg-orange-400" style="width: {{ result.soil.phosphorus * 1000 }}%">
+                  </div>
+                </div>
+              </div>
+
+              <!-- Potassium -->
+              <div>
+                <div class="flex justify-between text-xs mb-1">
+                  <span class="text-white/70">Potassium (K)</span>
+                  <span class="font-mono text-white/90">{{ result.soil.potassium }}%</span>
+                </div>
+                <div class="w-full bg-white/10 rounded-full h-1.5 overflow-hidden">
+                  <div class="h-full rounded-full bg-purple-400" style="width: {{ result.soil.potassium * 800 }}%">
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- Genomic Analysis Widget (Science Theme) -->
+      <div class="glass-art p-6 border-l-4 border-purple-500 slide-up delay-200 relative overflow-hidden">
+        <!-- DNA Background Decoration -->
+        <div class="absolute -right-10 -bottom-10 w-40 h-40 bg-purple-500/10 rounded-full blur-2xl"></div>
+
+        <div class="flex items-center gap-3 mb-6 relative z-10">
+          <div class="p-2 bg-purple-500/20 rounded-lg text-purple-400">
+            <i data-feather="hexagon" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <h3 class="font-serif text-xl text-white">
+              {{ t.genomic_analysis }}
+              {% if result.genome.source == 'Hardcoded' %}<span class="text-red-400 text-sm font-bold ml-1"
+                title="Data Simulated / Hardcoded">*H</span>{% endif %}
+            </h3>
+            <p class="text-xs text-white/50 uppercase tracking-widest">{{ t.subtitle }}</p>
+          </div>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6 relative z-10">
+          <!-- Origin -->
+          <div class="bg-white/5 rounded-xl p-4 border border-white/10">
+            <div class="text-xs font-bold text-purple-300 uppercase mb-2">{{ t.origin }}</div>
+            <div class="flex items-center gap-2">
+              <i data-feather="globe" class="text-white/40 w-4 h-4"></i>
+              <span class="text-lg font-serif">{{ result.genome.origin }}</span>
+            </div>
+          </div>
+
+          <!-- R-Genes -->
+          <div class="bg-white/5 rounded-xl p-4 border border-white/10">
+            <div class="text-xs font-bold text-pink-300 uppercase mb-2">{{ t.r_genes }}</div>
+            <div class="flex flex-wrap gap-2">
+              {% for gene in result.genome.genes %}
+              <span
+                class="px-2 py-1 bg-pink-500/20 border border-pink-500/30 rounded text-xs text-pink-200 font-mono">{{
+                gene }}</span>
+              {% endfor %}
+            </div>
+          </div>
+
+          <!-- Traits -->
+          <div class="bg-white/5 rounded-xl p-4 border border-white/10">
+            <div class="text-xs font-bold text-blue-300 uppercase mb-2">{{ t.traits }}</div>
+            <ul class="space-y-1">
+              {% for trait in result.genome.traits %}
+              <li class="text-sm text-white/80 flex items-start gap-2">
+                <span class="mt-1.5 w-1 h-1 bg-blue-400 rounded-full"></span>
+                {{ trait }}
+              </li>
+              {% endfor %}
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom: Advisory -->
+      <div class="glass-art p-8 border-l-4 border-yellow-500 slide-up delay-300">
+        <h3 class="font-serif text-2xl mb-6 flex items-center gap-3">
+          <span class="w-8 h-8 rounded-full bg-yellow-500/20 text-yellow-400 flex items-center justify-center"><i
+              data-feather="clipboard" class="w-4 h-4"></i></span>
+          {{ t.farmer_advisory }}
+          {% if result.advisory.source == 'Hardcoded' %}<span class="text-red-400 text-sm font-bold ml-1"
+            title="Data Simulated / Hardcoded">*H</span>{% endif %}
+        </h3>
+        <div class="space-y-3">
+          {% for line in result.advisory['items'] %}
+          <div class="flex items-start gap-4 p-3 hover:bg-white/5 rounded-lg transition-colors">
+            <i data-feather="check" class="text-yellow-500 w-5 h-5 mt-0.5 flex-shrink-0"></i>
+            <p class="text-lg text-white/90 font-light leading-relaxed">{{ line|safe }}</p>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+
+      <!-- Chart Section (Hidden gems) -->
+      <div class="glass-art p-6 slide-up delay-300">
+        <h4 class="text-sm uppercase tracking-widest text-white/40 mb-4">10-Day Temperature Outlook</h4>
+        <div class="h-40 w-full">
+          <canvas id="forecastChart"></canvas>
+        </div>
+      </div>
+
+      {% else %}
+      <!-- Empty State -->
+      <div class="glass-art p-12 flex flex-col items-center justify-center text-center h-[500px] slide-up delay-100">
+        <div
+          class="w-24 h-24 rounded-full bg-gradient-to-t from-green-500/20 to-transparent flex items-center justify-center mb-6 animate-pulse">
+          <i data-feather="sun" class="w-10 h-10 text-yellow-200/80"></i>
+        </div>
+        <h2 class="text-3xl font-serif text-white mb-2">{{ t.ready_msg }}</h2>
+        <p class="text-white/50 max-w-md mx-auto">{{ t.enter_msg }}</p>
+      </div>
+      {% endif %}
+
+    </div>
+  </main>
+
+  <footer class="fixed bottom-0 w-full py-4 text-center text-xs text-white/20 bg-black/40 backdrop-blur-sm z-30">
+    <p>&copy; 2025 Rice Blast Shield | Designed for Precision Agriculture</p>
+  </footer>
+
+  <script>
+    feather.replace();
+
+    // Validation & Loading
+    const form = document.getElementById('predictForm');
+    const overlay = document.getElementById('loadingOverlay');
+    const varietyInput = document.querySelector('input[name="variety"]');
+    const varietyList = document.getElementById('varietyList');
+
+    form.addEventListener('submit', function (e) {
+      // STRICT VALIDATION
+      const val = varietyInput.value;
+      const options = Array.from(varietyList.options).map(opt => opt.value);
+
+      // Check if input exists in the massive datalist
+      if (!options.includes(val)) {
+        e.preventDefault();
+        alert("⚠️ Unknown Variety! Please select a valid Rice Variety from the list.");
+        varietyInput.focus();
+        return;
+      }
+
+      overlay.classList.remove('hidden');
+      overlay.classList.add('flex');
+    });
+
+    // Geo-Location Logic
+    function geoLocate() {
+      if (navigator.geolocation) {
+        const input = document.getElementById('villageInput');
+        input.placeholder = "Locating...";
+
+        navigator.geolocation.getCurrentPosition(success, error);
+
+        function success(position) {
+          const lat = position.coords.latitude;
+          const lon = position.coords.longitude;
+
+          // Reverse Geocode using Nominatim
+          fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lon}`)
+            .then(response => response.json())
+            .then(data => {
+              // Priority: Village -> Town -> City -> County
+              let loc = data.address.village || data.address.town || data.address.city || data.address.county;
+              if (loc) {
+                input.value = loc;
+              } else {
+                input.placeholder = "Location not found";
+              }
+            })
+            .catch(() => {
+              input.placeholder = "Geo-Error";
+            });
+        }
+
+        function error() {
+          alert("Unable to retrieve your location. Please allow location access or type manually.");
+        }
+      } else {
+        alert("Geolocation is not supported by your browser");
+      }
+    }
+
+    // Dynamic Location Search (Google Maps Style)
+    const villageInput = document.getElementById('villageInput');
+    const locationList = document.getElementById('locationList');
+    let debounceTimer;
+
+    villageInput.addEventListener('input', function () {
+      const query = this.value;
+      if (query.length < 3) return; // Wait for 3 chars
+
+      clearTimeout(debounceTimer);
+      debounceTimer = setTimeout(() => {
+        fetch(`https://nominatim.openstreetmap.org/search?format=json&q=${query}&addressdetails=1&countrycodes=in&limit=5`)
+          .then(response => response.json())
+          .then(data => {
+            locationList.innerHTML = ""; // Clear existing
+            // Add matches
+            data.forEach(item => {
+              let place = item.display_name.split(',')[0];
+              // Try to get clean village/town name
+              if (item.address && (item.address.village || item.address.town || item.address.city)) {
+                place = item.address.village || item.address.town || item.address.city;
+              }
+
+              const fullLoc = item.display_name;
+              const option = document.createElement('option');
+              option.value = fullLoc; /* Show full context like 'Maval, Pune' */
+              locationList.appendChild(option);
+            });
+          })
+          .catch(err => console.log("Search error", err));
+      }, 300); // 300ms debounce
+    });
+
+  </script>
+
+  <!-- Chart Script -->
+  {% if result and not result.error %}
+  <script>
+    const ctx = document.getElementById('forecastChart');
+    if (ctx) {
+      const forecastData = {{ result.forecast | tojson
+    }};
+    new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels: forecastData.map(d => d.date.slice(5)),
+        datasets: [{
+          data: forecastData.map(d => d.temp),
+          borderColor: '#fbbf24', // yellow-400
+          backgroundColor: (context) => {
+            const ctx = context.chart.ctx;
+            const gradient = ctx.createLinearGradient(0, 0, 0, 200);
+            gradient.addColorStop(0, 'rgba(251, 191, 36, 0.4)');
+            gradient.addColorStop(1, 'rgba(251, 191, 36, 0)');
+            return gradient;
+          },
+          fill: true,
+          tension: 0.4,
+          borderWidth: 2,
+          pointRadius: 4,
+          pointBackgroundColor: '#1f2937',
+          pointBorderColor: '#fbbf24',
+          pointBorderWidth: 2
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            mode: 'index',
+            intersect: false,
+            backgroundColor: 'rgba(0,0,0,0.8)',
+            titleColor: '#fff',
+            bodyFont: { family: 'Inter' }
+          }
+        },
+        scales: {
+          x: {
+            display: true,
+            grid: { display: false },
+            ticks: { color: 'rgba(255,255,255,0.3)', font: { size: 10 } }
+          },
+          y: { display: false }
+        }
+      }
+    });
+    }
+  </script>
+  {% endif %}
+</body>
+
+</html>
