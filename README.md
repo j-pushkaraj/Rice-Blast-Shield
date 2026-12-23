@@ -1,45 +1,49 @@
 <div align="center">
-  <img src="https://capsule-render.vercel.app/api?type=soft&color=0:090a0f,55:111827,100:1e293b&height=175&section=header&text=Rice%20Blast%20Shield&fontSize=38&fontColor=f8fafc&fontAlignY=42&desc=AI%20Precision%20Disease%20Forecasting%20and%20Multilingual%20Agronomist&descColor=94a3b8&descAlignY=66&descSize=15&animation=fadeIn" width="100%" alt="Rice Blast Shield Banner" />
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:064e3b,50:16a34a,100:eab308&height=210&section=header&text=Rice%20Blast%20Shield&fontSize=42&fontColor=ffffff&fontAlignY=38&desc=AI%20Precision%20Disease%20Forecasting%20and%20Multilingual%20Agronomist&descAlignY=60&descSize=16&animation=fadeIn" width="100%" alt="Rice Blast Shield Banner" />
+  <p>
+    <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=16&duration=3000&pause=1000&color=4ADE80&center=true&vCenter=true&width=760&height=34&lines=Precision+Rice+Blast+Forecasting+Across+250%2B+Indian+Varieties;Live+Open-Meteo+Telemetry+and+Regional+R-Gene+Profiling;Multilingual+Farmer+Advisories+in+EN%2C+HI%2C+MR+and+BN+via+Ollama" alt="Animated Highlights" />
+  </p>
+
 
   <p>
-    <img src="https://img.shields.io/badge/Python-3.10+-1E293B?logo=python&style=flat-square&labelColor=090A0F&logoColor=E2E8F0" alt="Python" />
-    <img src="https://img.shields.io/badge/Flask-Web%20App-1E293B?logo=flask&style=flat-square&labelColor=090A0F&logoColor=E2E8F0" alt="Flask" />
-    <img src="https://img.shields.io/badge/Ollama-Llama%203.2-1E293B?logo=ollama&style=flat-square&labelColor=090A0F&logoColor=E2E8F0" alt="Ollama" />
-    <img src="https://img.shields.io/badge/Open--Meteo-Live%20Weather-1E293B?logo=icloud&style=flat-square&labelColor=090A0F&logoColor=E2E8F0" alt="Open-Meteo" />
-    <img src="https://img.shields.io/badge/Chart.js-4.5-1E293B?logo=chartdotjs&style=flat-square&labelColor=090A0F&logoColor=E2E8F0" alt="Chart.js" />
-    <img src="https://img.shields.io/badge/Languages-EN%20%7C%20HI%20%7C%20MR%20%7C%20BN-1E293B?logo=googletranslate&style=flat-square&labelColor=090A0F&logoColor=E2E8F0" alt="4 Languages" />
+    <img src="https://img.shields.io/badge/Python-3.10+-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python" />
+    <img src="https://img.shields.io/badge/Flask-Web%20App-000000?style=for-the-badge&logo=flask&logoColor=white" alt="Flask" />
+    <img src="https://img.shields.io/badge/Ollama-Llama%203.2-7C3AED?style=for-the-badge&logo=ollama&logoColor=white" alt="Ollama" />
+    <img src="https://img.shields.io/badge/Open--Meteo-Live%20Weather-0EA5E9?style=for-the-badge&logo=icloud&logoColor=white" alt="Open-Meteo" />
+    <img src="https://img.shields.io/badge/Chart.js-4.5-FF6384?style=for-the-badge&logo=chartdotjs&logoColor=white" alt="Chart.js" />
+    <img src="https://img.shields.io/badge/Languages-EN%20%7C%20HI%20%7C%20MR%20%7C%20BN-16A34A?style=for-the-badge&logo=googletranslate&logoColor=white" alt="4 Languages" />
   </p>
 
   <p>
-    <img src="https://img.shields.io/github/stars/j-pushkaraj/Rice-Blast-Shield?style=flat-square&labelColor=090A0F&color=1E293B" alt="Stars" />
-    <img src="https://img.shields.io/github/forks/j-pushkaraj/Rice-Blast-Shield?style=flat-square&labelColor=090A0F&color=1E293B" alt="Forks" />
-    <img src="https://img.shields.io/github/repo-size/j-pushkaraj/Rice-Blast-Shield?style=flat-square&labelColor=090A0F&color=1E293B" alt="Repo Size" />
-    <img src="https://img.shields.io/github/last-commit/j-pushkaraj/Rice-Blast-Shield?style=flat-square&labelColor=090A0F&color=1E293B" alt="Last Commit" />
+    <img src="https://img.shields.io/github/stars/j-pushkaraj/Rice-Blast-Shield?style=for-the-badge&color=f59e0b&labelColor=0f172a" alt="Stars" />
+    <img src="https://img.shields.io/github/forks/j-pushkaraj/Rice-Blast-Shield?style=for-the-badge&color=10b981&labelColor=0f172a" alt="Forks" />
+    <img src="https://img.shields.io/github/repo-size/j-pushkaraj/Rice-Blast-Shield?style=for-the-badge&color=16a34a&labelColor=0f172a" alt="Repo Size" />
+    <img src="https://img.shields.io/github/last-commit/j-pushkaraj/Rice-Blast-Shield?style=for-the-badge&color=eab308&labelColor=0f172a" alt="Last Commit" />
   </p>
 
   <p>
-    <a href="#overview">Overview</a> •
-    <a href="#key-features">Features</a> •
-    <a href="#architecture">Architecture</a> •
-    <a href="#tech-stack">Tech Stack</a> •
-    <a href="#getting-started">Getting Started</a> •
-    <a href="#project-structure">Structure</a>
+    <a href="#-overview">Overview</a> •
+    <a href="#-key-features">Features</a> •
+    <a href="#-architecture">Architecture</a> •
+    <a href="#-tech-stack">Tech Stack</a> •
+    <a href="#-getting-started">Getting Started</a> •
+    <a href="#-project-structure">Structure</a>
   </p>
 </div>
 
 <div align="center">
-  <img src="https://raw.githubusercontent.com/j-pushkaraj/j-pushkaraj/main/assets/divider.svg" width="100%" alt="" />
+  <img src="https://raw.githubusercontent.com/j-pushkaraj/j-pushkaraj/main/assets/divider.svg?v=3" width="100%" alt="" />
 </div>
 
-## Overview
+## 🌾 Overview
 
 **Rice Blast Shield** is a privacy-first AI precision agriculture platform that forecasts **Rice Blast disease** (*Magnaporthe oryzae*) outbreaks before crop damage occurs. By fusing real-time **Open-Meteo** weather telemetry, soil nitrogen profiles, a catalog of **250+ Indian rice varieties**, genomic resistance-gene profiling (`Pi-ta`, `Pi-b`, `Piz-t`, `Pi54`), and a locally hosted **Ollama (`llama3.2`)** AI agronomist, it delivers actionable advisories in **English, Hindi, Marathi, and Bengali**.
 
 <div align="center">
-  <img src="https://raw.githubusercontent.com/j-pushkaraj/j-pushkaraj/main/assets/divider.svg" width="100%" alt="" />
+  <img src="https://raw.githubusercontent.com/j-pushkaraj/j-pushkaraj/main/assets/divider.svg?v=3" width="100%" alt="" />
 </div>
 
-## Key Features
+## ✨ Key Features
 
 | Capability | Description |
 | :--- | :--- |
@@ -51,10 +55,10 @@
 | 📊 **Multi-Factor Risk Scoring Engine** | Weights temperature, humidity, drizzle vs. heavy-rain washout, soil nitrogen excess, and cultivar susceptibility into Low/Moderate/High risk alerts. |
 
 <div align="center">
-  <img src="https://raw.githubusercontent.com/j-pushkaraj/j-pushkaraj/main/assets/divider.svg" width="100%" alt="" />
+  <img src="https://raw.githubusercontent.com/j-pushkaraj/j-pushkaraj/main/assets/divider.svg?v=3" width="100%" alt="" />
 </div>
 
-## Architecture
+## 🏗️ Architecture
 
 ```mermaid
 flowchart TD
@@ -71,32 +75,32 @@ flowchart TD
     Heuristics --> Engine
     Engine -->|Risk Level, R-Genes and Actionable Tips| Farmer
 
-    style Farmer fill:#0f172a,stroke:#64748b,stroke-width:1.5px,color:#f8fafc
-    style Flask fill:#111827,stroke:#818cf8,stroke-width:1.5px,color:#f8fafc
-    style Meteo fill:#1e293b,stroke:#94a3b8,stroke-width:1.5px,color:#f8fafc
-    style Ollama fill:#0b1120,stroke:#38bdf8,stroke-width:1.5px,color:#f8fafc
-    style Engine fill:#171c2b,stroke:#a5b4fc,stroke-width:1.5px,color:#f8fafc
+    style Farmer fill:#064e3b,stroke:#34d399,stroke-width:2px,color:#ffffff
+    style Flask fill:#14532d,stroke:#22c55e,stroke-width:2px,color:#ffffff
+    style Meteo fill:#0c4a6e,stroke:#38bdf8,stroke-width:2px,color:#ffffff
+    style Ollama fill:#4c1d95,stroke:#a78bfa,stroke-width:2px,color:#ffffff
+    style Engine fill:#713f12,stroke:#facc15,stroke-width:2px,color:#ffffff
 ```
 
 <div align="center">
-  <img src="https://raw.githubusercontent.com/j-pushkaraj/j-pushkaraj/main/assets/divider.svg" width="100%" alt="" />
+  <img src="https://raw.githubusercontent.com/j-pushkaraj/j-pushkaraj/main/assets/divider.svg?v=3" width="100%" alt="" />
 </div>
 
-## Tech Stack
+## 🛠️ Tech Stack
 
 | Layer | Technology | Role in Project |
 | :--- | :--- | :--- |
-| **Backend** | ![Python](https://img.shields.io/badge/Python-1E293B?logo=python&style=flat-square&labelColor=090A0F&logoColor=E2E8F0) ![Flask](https://img.shields.io/badge/Flask-1E293B?logo=flask&style=flat-square&labelColor=090A0F&logoColor=E2E8F0) | Routing, multilingual session management, risk computation & caching |
-| **Local AI** | ![Ollama](https://img.shields.io/badge/Ollama_llama3.2-1E293B?logo=ollama&style=flat-square&labelColor=090A0F&logoColor=E2E8F0) | On-device soil, genomic & multilingual agronomic advisory generation |
-| **Weather API** | ![Open-Meteo](https://img.shields.io/badge/Open--Meteo-1E293B?logo=icloud&style=flat-square&labelColor=090A0F&logoColor=E2E8F0) ![Requests](https://img.shields.io/badge/Requests-1E293B?logo=python&style=flat-square&labelColor=090A0F&logoColor=E2E8F0) | Real-time meteorological & 10-day forecast ingestion |
-| **Frontend** | ![HTML5](https://img.shields.io/badge/HTML5_Jinja2-1E293B?logo=html5&style=flat-square&labelColor=090A0F&logoColor=E2E8F0) ![Chart.js](https://img.shields.io/badge/Chart.js_4.5-1E293B?logo=chartdotjs&style=flat-square&labelColor=090A0F&logoColor=E2E8F0) | Interactive farmer dashboard & 10-day temperature/humidity chart |
-| **Testing** | ![unittest](https://img.shields.io/badge/Python_unittest-1E293B?logo=python&style=flat-square&labelColor=090A0F&logoColor=E2E8F0) | Geocoding, weather fetch & rainfall washout risk logic verification |
+| **Backend** | ![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white) ![Flask](https://img.shields.io/badge/Flask-000000?style=flat-square&logo=flask&logoColor=white) | Routing, multilingual session management, risk computation & caching |
+| **Local AI** | ![Ollama](https://img.shields.io/badge/Ollama_llama3.2-7C3AED?style=flat-square&logo=ollama&logoColor=white) | On-device soil, genomic & multilingual agronomic advisory generation |
+| **Weather API** | ![Open-Meteo](https://img.shields.io/badge/Open--Meteo-0EA5E9?style=flat-square&logo=icloud&logoColor=white) ![Requests](https://img.shields.io/badge/Requests-2563EB?style=flat-square&logo=python&logoColor=white) | Real-time meteorological & 10-day forecast ingestion |
+| **Frontend** | ![HTML5](https://img.shields.io/badge/HTML5_Jinja2-E34F26?style=flat-square&logo=html5&logoColor=white) ![Chart.js](https://img.shields.io/badge/Chart.js_4.5-FF6384?style=flat-square&logo=chartdotjs&logoColor=white) | Interactive farmer dashboard & 10-day temperature/humidity chart |
+| **Testing** | ![unittest](https://img.shields.io/badge/Python_unittest-16A34A?style=flat-square&logo=python&logoColor=white) | Geocoding, weather fetch & rainfall washout risk logic verification |
 
 <div align="center">
-  <img src="https://raw.githubusercontent.com/j-pushkaraj/j-pushkaraj/main/assets/divider.svg" width="100%" alt="" />
+  <img src="https://raw.githubusercontent.com/j-pushkaraj/j-pushkaraj/main/assets/divider.svg?v=3" width="100%" alt="" />
 </div>
 
-## Getting Started
+## 🚀 Getting Started
 
 ### Prerequisites
 - Python **3.10+**
@@ -131,10 +135,10 @@ python app.py
 Open **`http://127.0.0.1:5000`** in your browser and switch languages anytime between **English, हिंदी, मराठी, and বাংলা**.
 
 <div align="center">
-  <img src="https://raw.githubusercontent.com/j-pushkaraj/j-pushkaraj/main/assets/divider.svg" width="100%" alt="" />
+  <img src="https://raw.githubusercontent.com/j-pushkaraj/j-pushkaraj/main/assets/divider.svg?v=3" width="100%" alt="" />
 </div>
 
-## Project Structure
+## 📁 Project Structure
 
 ```text
 Rice-Blast-Shield/
@@ -150,15 +154,15 @@ Rice-Blast-Shield/
 ```
 
 <div align="center">
-  <img src="https://raw.githubusercontent.com/j-pushkaraj/j-pushkaraj/main/assets/divider.svg" width="100%" alt="" />
+  <img src="https://raw.githubusercontent.com/j-pushkaraj/j-pushkaraj/main/assets/divider.svg?v=3" width="100%" alt="" />
 </div>
 
 <div align="center">
-  <h3>Author</h3>
+  <h3>👨‍💻 Author</h3>
   <p>Crafted with precision by <b>Pushkaraj Joshi</b></p>
   <a href="https://github.com/j-pushkaraj">
-    <img src="https://img.shields.io/badge/GitHub-@j--pushkaraj-1E293B?logo=github&style=flat-square&labelColor=090A0F&logoColor=E2E8F0" alt="GitHub Profile" />
+    <img src="https://img.shields.io/badge/GitHub-@j--pushkaraj-16A34A?style=for-the-badge&logo=github&logoColor=white" alt="GitHub Profile" />
   </a>
-  <p><i>Star this repository if you found it useful!</i></p>
-  <img src="https://raw.githubusercontent.com/j-pushkaraj/j-pushkaraj/main/assets/footer.svg" width="100%" alt="Footer" />
+  <p><i>⭐ Star this repository if you found it useful!</i></p>
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:064e3b,50:16a34a,100:eab308&height=110&section=footer" width="100%" alt="Footer" />
 </div>
